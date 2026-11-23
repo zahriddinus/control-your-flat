@@ -6,7 +6,7 @@ import { useTaskText } from "../../hooks/useTaskText";
 import { Avatar } from "../../components/Avatar";
 import { AppIcon } from "../../components/AppIcon";
 import { TaskIcon } from "../../components/TaskIcon";
-import { formatLongDate, parseDate } from "../../utils/date";
+import { formatDate, formatLongDate, parseDate } from "../../utils/date";
 import { SwapRequestModal } from "./SwapRequestModal";
 import { vibrate } from "../../hooks/useGestures";
 
@@ -40,8 +40,14 @@ export const SwapCenter = ({ users, schedules, today, onChanged, onNotice }) => 
     loadRequests();
   }, [loadRequests]);
 
-  const incoming = requests.filter((request) => request.to_user === residentId);
-  const outgoing = requests.filter((request) => request.from_user === residentId);
+  // Kunlaridan biri o'tib ketgan so'rovni endi qabul qilib bo'lmaydi - ko'rsatilmaydi
+  const todayKey = formatDate(today);
+  const active = requests.filter(
+    (request) => request.from_day >= todayKey && request.to_day >= todayKey
+  );
+
+  const incoming = active.filter((request) => request.to_user === residentId);
+  const outgoing = active.filter((request) => request.from_user === residentId);
 
   const nameOf = (id) => users.find((user) => user.user_id === id)?.name?.trim() ?? "—";
   const userOf = (id) => users.find((user) => user.user_id === id) ?? { name: "?" };

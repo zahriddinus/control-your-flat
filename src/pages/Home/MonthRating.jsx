@@ -5,7 +5,7 @@ import { useI18n } from "../../i18n";
 import { addDays, formatDate, getMonthName, parseDate } from "../../utils/date";
 import { fetchSchedules } from "../../utils/schedule";
 import { useFlat } from "../../context/FlatContext";
-import { DONE_TRACKING_START, fetchDone, findDone } from "../../utils/done";
+import { fetchDone, findDone, getDoneStart } from "../../utils/done";
 
 // Bootstrap Icons: kubok
 const TROPHY_PATH =
@@ -57,7 +57,8 @@ export const MonthRating = ({ users, today, doneToday }) => {
   const todayKey = formatDate(today);
   const monthStart = formatDate(new Date(today.getFullYear(), today.getMonth(), 1));
   // Oy boshi, belgilar boshlangan kun va uy navbatlari boshlangan kundan eng kechi
-  const from = [monthStart, DONE_TRACKING_START, flat.start_date].sort().at(-1);
+  const doneStart = getDoneStart(flat);
+  const from = monthStart > doneStart ? monthStart : doneStart;
 
   // O'tgan kunlar: navbatlar va belgilar bir marta yuklanadi
   useEffect(() => {

@@ -2,8 +2,12 @@ import { supabase } from "../lib/supabese";
 import { readCache, writeCache } from "./offline";
 
 // "Bajardim" belgilari (SQL: duty_done, mark_task_done, unmark_task_done).
-// Reyting shu kundan boshlab hisoblanadi: undan oldin belgilar bo'lmagan
-export const DONE_TRACKING_START = "2026-11-06";
+// "Bajardim" belgilari shu kuni ishga tushgan: undan oldingi kunlar hisobga olinmaydi
+const DONE_TRACKING_START = "2026-11-06";
+
+// Uy uchun bajarilganlik hisobi qachondan: uyning boshlanishi yoki belgilar ishga tushgan kun (kechrog'i)
+export const getDoneStart = (flat) =>
+  flat?.start_date > DONE_TRACKING_START ? flat.start_date : DONE_TRACKING_START;
 
 // Uyning oraliqdagi belgilari: [{ day, task, user_id, done_at }].
 // Internet yo'q bo'lsa oxirgi nusxa qaytadi

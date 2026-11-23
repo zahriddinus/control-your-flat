@@ -11,7 +11,7 @@ import { PageSkeleton } from "../../components/Skeleton";
 import { ErrorState } from "../../components/EmptyState";
 import { addDays, formatDate, getShortMonth, parseDate } from "../../utils/date";
 import { fetchSchedules } from "../../utils/schedule";
-import { DONE_TRACKING_START } from "../../utils/done";
+import { getDoneStart } from "../../utils/done";
 
 // Grafik o'lchamlari (SVG koordinatalarida)
 const CHART_HEIGHT = 180;
@@ -96,6 +96,7 @@ export const Stats = () => {
   const stats = useMemo(() => {
     if (!data?.users) return null;
 
+    const doneStart = getDoneStart(flat);
     const months = Array.from({ length: 12 }, () => 0);
     const people = Object.fromEntries(
       data.users.map((user) => [user.user_id, { user, total: 0, byTask: {}, done: 0, tracked: 0 }])
@@ -115,7 +116,7 @@ export const Stats = () => {
           person.byTask[task.key] = (person.byTask[task.key] ?? 0) + 1;
 
           // Bajarilganlik foizi faqat belgilar boshlangan kundan hisoblanadi
-          if (dayKey >= DONE_TRACKING_START) person.tracked += 1;
+          if (dayKey >= doneStart) person.tracked += 1;
         });
       });
     });
@@ -133,7 +134,7 @@ export const Stats = () => {
       done: data.done.length,
       best: [...list].sort((a, b) => b.done - a.done)[0],
     };
-  }, [data, tasks]);
+  }, [data, tasks, flat]);
 
   if (error) {
     return (

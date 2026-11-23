@@ -324,8 +324,6 @@ export const buildMorningMessage = ({
   lines.push("");
   lines.push(`💡 <i>${escapeHtml(TIPS[getDayOfYear(today) % TIPS.length])}</i>`);
 
-  if (weather) lines.push("<i>Ob-havo: open-meteo.com</i>");
-
   return lines.join("\n");
 };
 
@@ -368,8 +366,6 @@ export const buildEveningMessage = ({
 
   lines.push("");
   lines.push("Unutmang, ertaga sizning navbatingiz! 💪");
-
-  if (weather) lines.push("<i>Ob-havo: open-meteo.com</i>");
 
   return lines.join("\n");
 };
