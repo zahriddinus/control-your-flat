@@ -1,0 +1,3 @@
+# Netlify: sayt bitta sahifali (React Router) - har qanday manzil index.html ni ochadi,
+# yo'lni esa React Router o'zi tanlaydi. Busiz /settings, /invite/... kabi havolalar 404 beradi
+/*    /index.html    200

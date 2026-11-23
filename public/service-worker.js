@@ -4,7 +4,7 @@
 // navbatlarning oxirgi nusxasini ilovaning o'zi saqlaydi (src/utils/offline.js).
 // Yangi versiya chiqqanda CACHE_NAME'dagi raqamni oshiring.
 
-const CACHE_NAME = "control-your-flat-v1";
+const CACHE_NAME = "control-your-flat-v2";
 
 const APP_SHELL = [
   "./",
