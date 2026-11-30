@@ -8,8 +8,6 @@ import { AppIcon } from "../../components/AppIcon";
 import { Avatar } from "../../components/Avatar";
 import { Notice, useNotice } from "../../components/Notice";
 import { PageSkeleton } from "../../components/Skeleton";
-import { ThemeToggle } from "../../components/ThemeToggle";
-import { LanguageSwitcher } from "../../components/LanguageSwitcher";
 import { AVATAR_COLORS, getAvatarColorKey, getAvatarGradient } from "../../utils/avatarColors";
 import { PasswordField, getAuthErrorKey } from "../Auth/AuthCard";
 
@@ -383,22 +381,6 @@ export const Profile = () => {
           </div>
         </div>
       </form>
-
-      {/* SAYT: mavzu va til (telefonda menyuni ochmasdan) */}
-
-      <section className="profile__section card border-0 shadow-sm text-start">
-        <div className="card-body p-3 p-md-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
-          <h2 className="profile__section-title m-0">
-            <AppIcon name="sliders" />
-            {t("profile.site")}
-          </h2>
-
-          <div className="d-flex flex-wrap align-items-center gap-2">
-            <ThemeToggle />
-            <LanguageSwitcher />
-          </div>
-        </div>
-      </section>
 
       <Notice notice={notice} />
     </div>

@@ -36,6 +36,21 @@ export const formatRelativeTime = (value, lang) => {
     ["minute", 60],
   ];
 
+  // Brauzerlarda o'zbekcha ma'lumot to'liq emas ("-3 w" chiqadi), shuning uchun o'zimiz yozamiz
+  if (lang === "uz") {
+    const UZ = { year: "yil", month: "oy", week: "hafta", day: "kun", hour: "soat", minute: "daqiqa" };
+    const found = units.find(([, size]) => Math.abs(seconds) >= size);
+
+    if (!found) return "hozirgina";
+
+    const [unit, size] = found;
+    const count = Math.round(Math.abs(seconds) / size);
+
+    if (unit === "day" && count === 1) return seconds < 0 ? "kecha" : "ertaga";
+
+    return `${count} ${UZ[unit]} ${seconds < 0 ? "oldin" : "keyin"}`;
+  }
+
   const formatter = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
 
   for (const [unit, size] of units) {

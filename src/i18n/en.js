@@ -346,7 +346,6 @@ export const en = {
     colorAuto: "Automatic",
     password: "Change password",
     passwordSaved: "Password updated ✅",
-    site: "Theme and language",
     saved: "Profile saved ✅",
     saveError: "Couldn't save. Please try again.",
   },

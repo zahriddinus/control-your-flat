@@ -358,7 +358,6 @@ export const uz = {
     colorAuto: "Avtomatik",
     password: "Parolni o'zgartirish",
     passwordSaved: "Parol yangilandi ✅",
-    site: "Mavzu va til",
     saved: "Profil saqlandi ✅",
     saveError: "Saqlab bo'lmadi. Qayta urinib ko'ring.",
   },
