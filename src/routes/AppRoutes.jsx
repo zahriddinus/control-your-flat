@@ -17,6 +17,7 @@ import {
   Users,
   Profile,
   Stats,
+  Admin,
 } from "../pages";
 import { GuestOnly, RequireAuth, RequireFlat, RequireManager } from "./guards";
 
@@ -113,6 +114,14 @@ export const AppRoutes = () => {
             <MemberPage skeleton="users">
               <Users />
             </MemberPage>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <RequireAuth skeleton="control">
+              <Admin />
+            </RequireAuth>
           }
         />
         <Route

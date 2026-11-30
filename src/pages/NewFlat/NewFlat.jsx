@@ -7,6 +7,7 @@ import { useI18n } from "../../i18n";
 import { AppIcon, LogoIcon } from "../../components/AppIcon";
 import { FlatForm, getBrowserTimezone } from "../../components/FlatForm";
 import { formatDate } from "../../utils/date";
+import { trackEvent } from "../../utils/analytics";
 
 const ERROR_KEYS = {
   too_many_flats: "newFlat.errors.tooMany",
@@ -61,6 +62,7 @@ export const NewFlat = () => {
 
     await reload();
     selectFlat(flatId);
+    trackEvent("create_flat");
 
     // Keyingi qadam - xonadoshlarni qo'shish
     navigate("/control-users", { replace: true, state: { welcome: true } });

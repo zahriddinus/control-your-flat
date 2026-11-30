@@ -8,6 +8,7 @@ import { useI18n } from "../../i18n";
 import { AppIcon, LogoIcon } from "../../components/AppIcon";
 import { EmptyState } from "../../components/EmptyState";
 import { PageSkeleton } from "../../components/Skeleton";
+import { trackEvent } from "../../utils/analytics";
 
 const ERROR_KEYS = {
   invite_not_found: "invite.errors.notFound",
@@ -65,6 +66,7 @@ export const Invite = () => {
 
     await reload();
     selectFlat(flatId);
+    trackEvent("join_flat");
     navigate("/", { replace: true });
   }
 

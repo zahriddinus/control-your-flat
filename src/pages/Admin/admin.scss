@@ -1,0 +1,187 @@
+.admin {
+  max-width: 1040px;
+
+  // Bitta rang: ustunlar va gorizontal chiziqlar
+  --admin-bar: #3b82f6;
+  --admin-bar-active: #1d4ed8;
+
+  &__title {
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  &__title-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.15rem;
+    background: linear-gradient(135deg, #0d6efd 0%, #6f42c1 100%);
+  }
+
+  &__tile,
+  &__section {
+    border-radius: 16px;
+  }
+
+  &__number {
+    display: block;
+    margin: 2px 0;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  &__section-title {
+    margin-bottom: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  // Kunlik grafik
+  &__chart {
+    position: relative;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    g {
+      outline: none;
+    }
+  }
+
+  &__grid {
+    stroke: var(--bs-border-color-translucent);
+    stroke-dasharray: 3 4;
+  }
+
+  &__baseline {
+    stroke: var(--bs-border-color);
+  }
+
+  &__bar {
+    fill: var(--admin-bar);
+    transition: fill 0.15s ease;
+
+    &.active {
+      fill: var(--admin-bar-active);
+    }
+  }
+
+  &__axis {
+    margin-top: 6px;
+    color: var(--bs-secondary-color);
+  }
+
+  &__tooltip {
+    position: absolute;
+    top: 0;
+    padding: 6px 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  // Manbalar va voronka: nom - chiziq - son
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(90px, 1.2fr) 2fr auto;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+
+  &__row-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__row-bar {
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    background-color: var(--bs-secondary-bg);
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background-color: var(--admin-bar);
+    }
+  }
+
+  &__row-value {
+    color: var(--bs-secondary-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+[data-bs-theme="dark"] .admin {
+  --admin-bar: #60a5fa;
+  --admin-bar-active: #93c5fd;
+}
+
+.admin__search {
+  max-width: 240px;
+}
+
+.admin__users {
+  th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+    white-space: nowrap;
+  }
+}
+
+.admin__user-row {
+  cursor: pointer;
+
+  &:hover > td,
+  &.open > td {
+    background: var(--bs-tertiary-bg);
+  }
+}
+
+.admin__user-details > td {
+  background: var(--bs-tertiary-bg);
+}
+
+.admin__flat-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.75rem;
+  background: var(--bs-body-bg);
+
+  svg {
+    width: 1em;
+    height: 1em;
+  }
+}

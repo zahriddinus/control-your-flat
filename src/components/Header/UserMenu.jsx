@@ -12,7 +12,7 @@ import { ConfirmModal } from "../ConfirmModal";
 export const UserMenu = ({ onNavigate, onLogout }) => {
   const { t } = useI18n();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, isPlatformAdmin } = useAuth();
   const { memberships, membership, flat, isOwner, isManager, selectFlat, reload } = useFlat();
   const [isOpen, setIsOpen] = useState(false);
   const [leaveOpen, setLeaveOpen] = useState(false);
@@ -191,6 +191,15 @@ export const UserMenu = ({ onNavigate, onLogout }) => {
               <AppIcon name="logout" className="header__menu-icon" />
               {t("userMenu.leave")}
             </button>
+          </li>
+        )}
+
+        {isPlatformAdmin && (
+          <li>
+            <Link className="dropdown-item" to="/admin" onClick={close}>
+              <AppIcon name="chart" className="header__menu-icon" />
+              {t("admin.menu")}
+            </Link>
           </li>
         )}
 

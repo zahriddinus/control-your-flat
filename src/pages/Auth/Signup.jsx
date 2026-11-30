@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "../../lib/supabese";
 import { useI18n } from "../../i18n";
 import { AppIcon } from "../../components/AppIcon";
+import { getUtm, trackEvent } from "../../utils/analytics";
 import {
   AuthCard,
   AuthField,
@@ -49,7 +50,8 @@ export const Signup = () => {
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
-      options: { emailRedirectTo: `${window.location.origin}${next}` },
+      // Reklama manbasi hisob metama'lumotiga yoziladi (/admin panel uchun)
+      options: { emailRedirectTo: `${window.location.origin}${next}`, data: getUtm() },
     });
 
     setLoading(false);
@@ -59,6 +61,8 @@ export const Signup = () => {
       fail(getAuthErrorKey(error));
       return;
     }
+
+    if (data.user?.identities?.length) trackEvent("sign_up", getUtm());
 
     if (data.session) {
       navigate(next, { replace: true });

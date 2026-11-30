@@ -10,6 +10,7 @@ import { Invite } from "./Invite";
 import { Settings } from "./Settings";
 import { Profile } from "./Profile";
 import { Stats } from "./Stats";
+import { Admin } from "./Admin";
 
 export {
   Home,
@@ -27,4 +28,5 @@ export {
   Settings,
   Profile,
   Stats,
+  Admin,
 };

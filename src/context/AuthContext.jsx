@@ -11,6 +11,21 @@ export const AuthProvider = ({ children }) => {
   // Parolni tiklash havolasidan kelganda "yangi parol" sahifasiga yo'naltirish uchun
   const [recovery, setRecovery] = useState(false);
 
+  // Platforma egasi (/admin panel). SQL hali ishga tushmagan bo'lsa - false
+  const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
+  const userId = session?.user?.id;
+
+  useEffect(() => {
+    if (!userId) {
+      setIsPlatformAdmin(false);
+      return;
+    }
+
+    supabase.rpc("is_platform_admin").then(({ data, error }) => {
+      setIsPlatformAdmin(!error && data === true);
+    });
+  }, [userId]);
+
   useEffect(() => {
     const {
       data: { subscription },
@@ -28,6 +43,7 @@ export const AuthProvider = ({ children }) => {
     user: session?.user ?? null,
     loading: session === undefined,
     recovery,
+    isPlatformAdmin,
     clearRecovery: () => setRecovery(false),
     signOut: () => supabase.auth.signOut(),
   };
